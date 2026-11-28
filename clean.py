@@ -55,3 +55,14 @@ print("Before:", df.shape)
 df = df.drop_duplicates()
 
 print("After:", df.shape)
+
+print("--- Exercise 6 ---")
+
+print(df.describe())
+
+# Negative revenue probably means a customer returned something and got their money back.
+# A quantity of 9999 is probably a placeholder someone entered by mistake, so I removed those rows.
+
+df = df[df["quantity_sold"] != 9999]
+
+print(df.shape)
