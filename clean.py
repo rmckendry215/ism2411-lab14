@@ -73,6 +73,9 @@ print("--- Exercise 7 ---")
 
 df.to_csv("data/clean_sales.csv", index=False)
 
+import os
+print("Saved to:", os.path.abspath("data/clean_sales.csv"))
+
 saved = pd.read_csv("data/clean_sales.csv")
 
 saved.info()
