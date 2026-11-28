@@ -30,3 +30,19 @@ df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
 
 print("After:", df.shape)
 print(df.isnull().sum())
+
+print("--- Exercise 4 ---")
+
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+
+print("Invalid dates:", df["order_date"].isnull().sum())
+
+df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False).str.replace(",", "", regex=False).astype(float)
+
+df["unit_price"] = df["unit_price"].fillna(df["unit_price"].mean())
+
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
