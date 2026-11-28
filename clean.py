@@ -7,6 +7,8 @@ import pandas as pd
 
 print("--- Exercise 1 ---")
 
+# Some order IDs and dates are missing, and unit prices are stored as text instead of numbers. The unit prices need to be converted into numbers before calculating revenue.
+
 df = pd.read_csv("data/messy_sales.csv")
 
 print(df.info())
@@ -19,6 +21,7 @@ df.columns = df.columns.str.lower().str.replace(" ", "_")
 print(df.columns.tolist())
 
 print("--- Exercise 3 ---")
+# I removed orders missing an ID or date because that information is needed. I filled missing quantities with the average so I could keep those sales.
 
 print("Before:", df.shape)
 
@@ -60,9 +63,33 @@ print("--- Exercise 6 ---")
 
 print(df.describe())
 
-# Negative revenue probably means a customer returned something and got their money back.
-# A quantity of 9999 is probably a placeholder someone entered by mistake, so I removed those rows.
+# Negative revenue probably means a customer returned something and got their money back. A quantity of 9999 is probably a placeholder someone entered by mistake, so I removed those rows.
 
 df = df[df["quantity_sold"] != 9999]
 
 print(df.shape)
+
+print("--- Exercise 7 ---")
+
+df.to_csv("data/clean_sales.csv", index=False)
+
+saved = pd.read_csv("data/clean_sales.csv")
+
+saved.info()
+
+saved = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+
+saved.info()
+
+
+# Reflection Questions:
+
+# 1. Which of the three cleaning decisions — drop, fill, or flag — feels most ambiguous to you? What additional information would you want before making that call on real data?
+# Filling missing values is probably the hardest for me because I would not know what the missing number was supposed to be. I would want to know why it was missing before filling it in.
+
+# 2. Look at your comments. If someone who didn't know the dataset read your script, would they understand why you made each decision?
+# I think someone could understand my decisions because I explained why I removed certain rows and kept others. I tried to keep my explanations simple.
+
+# 3. After running describe(), what is the most important thing you noticed about this dataset that you did not expect when you first loaded it?
+# I did not expect to see a quantity of 9999 or negative revenue. It showed me that some of the data had mistakes, while other unusual numbers were actually customer returns.
+
